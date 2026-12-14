@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dónde Festejar · Salones de fiesta en Zona Sur</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <nav class="wrap nav">
+    <a class="logo" href="#inicio">Dónde Festejar</a>
+    <div class="links">
+      <a href="#salones">Salones</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#salones">Infantiles</a>
+      <a href="#salones">De 15</a>
+      <a href="#salones">Casamientos</a>
+    </div>
+    <a class="btn coral" href="#salones">Publicá tu salón</a>
+  </nav>
+</header>
+
+<section id="inicio" class="hero">
+  <div class="slides" aria-hidden="true">
+    <img class="kb" src="salon.jpg" alt="" style="animation-delay:0s;transform-origin:30% 60%">
+    <img class="kb" src="mesa.jpg" alt="" style="animation-delay:5s;transform-origin:70% 40%">
+    <img class="kb" src="foto5.jpg" alt="" style="animation-delay:10s;transform-origin:50% 30%">
+    <img class="kb" src="vip.jpg" alt="" style="animation-delay:15s;transform-origin:40% 50%">
+    <img class="kb" src="peinado.jpg" alt="" style="animation-delay:20s;transform-origin:60% 40%">
+    <img class="kb" src="foto6.jpg" alt="" style="animation-delay:25s;transform-origin:50% 50%">
+  </div>
+  <div class="shade"></div>
+  <div class="wrap hero-in">
+    <h1>Tu fiesta empieza<br><i>en el salón justo</i></h1>
+    <p>468 salones de Zona Sur en un solo lugar. Mirá fotos, ubicá cada uno en el mapa y escribile directo por WhatsApp.</p>
+    <form class="search" onsubmit="event.preventDefault();location.hash='salones'">
+      <label>Tipo de fiesta
+        <select><option>Cumpleaños infantil</option><option>Fiesta de 15</option><option>Casamiento</option><option>Evento</option></select>
+      </label>
+      <label class="sep">Zona
+        <select><option>Toda Zona Sur</option><option>Quilmes</option><option>La Plata</option><option>Lanús</option><option>Lomas de Zamora</option><option>Berazategui</option></select>
+      </label>
+      <button class="btn dark" type="submit">Buscar salón</button>
+    </form>
+  </div>
+</section>
+
+<section class="wrap cats">
+  <a href="#salones" style="background:#fde2da"><b>Infantiles</b><span>Peloteros y salones para chicos</span></a>
+  <a href="#salones" style="background:#e6e1f3"><b>De 15</b><span>Salones con pista y DJ</span></a>
+  <a href="#salones" style="background:#dbe8ec"><b>Casamientos</b><span>Quintas y salones grandes</span></a>
+  <a href="#salones" style="background:#f3e6c9"><b>Eventos</b><span>Empresas, bautismos y más</span></a>
+</section>
+
+<section id="salones" class="wrap gallery">
+  <div class="g-head">
+    <div>
+      <h2>Salones de a seis, <i>con su lugar en el mapa</i></h2>
+      <p>Cada salón que se destaca mueve el punto del mapa. Pasá a los seis siguientes para seguir recorriendo.</p>
+    </div>
+    <div id="tabs" class="tabs"></div>
+  </div>
+
+  <div class="g-body">
+    <div class="g-main">
+      <div id="cards" class="cards"></div>
+      <div class="pager">
+        <button id="prev" class="btn line">← Seis anteriores</button>
+        <span id="pinfo"></span>
+        <button id="next" class="btn coral">Ver seis más →</button>
+      </div>
+    </div>
+
+    <aside id="mapa" class="map-box">
+      <div class="map"><div id="leaf" role="region" aria-label="Mapa de Zona Sur con el salón destacado"></div></div>
+      <div class="map-info">
+        <span id="anum" class="muted"></span>
+        <b id="aname"></b>
+        <span id="adir"></span>
+        <div class="row">
+          <a id="aurl" class="btn coral" href="#" target="_blank" rel="noopener">Ver ficha</a>
+          <button id="toggle" class="btn ghost">Pausar recorrido</button>
+        </div>
+        <small class="muted">Ubicaciones aproximadas para el prototipo.</small>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="logo">Dónde Festejar</span>
+    <span>Salones de fiesta y eventos en Zona Sur del GBA</span>
+    <span>Prototipo de diseño · Uso no autorizado sin contratación</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
